@@ -130,7 +130,7 @@ const Books: React.FC = () => {
               textShadow: '0 2px 8px rgba(0,0,0,0.95)',
             }}
           >
-            A compendium of acute care protocols, practice and disease management guidelines
+            A compendium of acute care protocols andpractice guidelines
             created for Nurse Practitioners and Physician Assistants. Concise, fast-reading
             topics for family practice, urgent care, and emergency medicine.
           </Typography>
@@ -383,8 +383,7 @@ const Books: React.FC = () => {
           <Typography variant="body1" color="text.secondary">
             <em>
               The practice guides in the Practice Guide books are similar in content to the protocols 
-              in the Acute Care Protocols books. However, the Acute Care Protocols and Disease Management 
-              books contain additional pages on disease management topics.
+              in the Acute Care Protocols books.
             </em>
           </Typography>
         </Box>
