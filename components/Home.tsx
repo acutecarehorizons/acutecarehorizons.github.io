@@ -186,7 +186,7 @@ const Home: React.FC = () => {
             gap: 4,
           }}
         >
-          {books.filter(book => book.edition === 'eBook').map((book) => (
+          {books.map((book) => (
             <Card
               key={book.id}
               sx={{
@@ -217,6 +217,15 @@ const Home: React.FC = () => {
                     color="secondary"
                     size="small"
                   />
+                  {book.tags?.map((tag, index) => (
+                    <Chip
+                      key={index}
+                      label={tag}
+                      color="info"
+                      size="small"
+                      sx={{ ml: 1 }}
+                    />
+                  ))}
                   {book.kindleUnlimited && (
                     <Chip
                       label="Kindle Unlimited"
@@ -266,8 +275,8 @@ const Home: React.FC = () => {
                   View Details
                 </Button>
               </CardActions>
-              <CardActions sx={{ p: 3, pt: 0, mt: 'auto', gap: 2, display: 'flex', flexDirection:'column', justifyContent: 'space-around', scale: {xs: '.65', md: '.8', lg: '.8'}}}>
-                <div style={{display: 'flex', gap: 10, marginTop: 'auto', justifyContent: 'space-around', padding:3, paddingTop:0}}>
+              <CardActions sx={{ p: 2, pt: 0, mt: 'auto', gap: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'stretch' }}>
+                <div style={{display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 'auto', justifyContent: 'center', padding: 3, paddingTop: 0}}>
                   {book.googlePlayUrl && (
                     <Button
                       color="inherit"
@@ -277,7 +286,7 @@ const Home: React.FC = () => {
                       size="large"
                       sx={{ minWidth: 0, p: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', bgcolor: 'transparent'}}
                     >
-                    <img src="/images/google-play-badge.png" alt="Get it on Google Play" style={{ height: 55, width: 'auto', display: 'block' }} />
+                    <img src="/images/google-play-badge.png" alt="Get it on Google Play" style={{ height: 48, maxWidth: '100%', width: 'auto', display: 'block' }} />
                     </Button>
                   )}
                   {book.amazonUrl && (
@@ -286,12 +295,12 @@ const Home: React.FC = () => {
                       href={`/link?bookId=${book.id}&linkType=amazon`}
                       target="_blank"
                       rel="noopener noreferrer"
-                    size="large"
+                      size="large"
                       sx={{ minWidth: 0, p: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', bgcolor: 'transparent'}}
-                  >
-                    <img src="/images/available_at_amazon.png?ver=2025-10" alt="Available at Amazon" style={{ height: 55, width: 'auto', display: 'block'}} />
-                  </Button>
-                )}
+                    >
+                      <img src="/images/available_at_amazon.png?ver=2025-10" alt="Available at Amazon" style={{ height: 48, maxWidth: '100%', width: 'auto', display: 'block'}} />
+                    </Button>
+                  )}
                   {book.payHipUrl && (
                     <Button
                       color="inherit"
@@ -301,11 +310,11 @@ const Home: React.FC = () => {
                       size="large"
                       sx={{ minWidth: 0, p: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', bgcolor: 'transparent'}}
                     >
-                    <img src="/images/payhip-pdf.png?ver=2026-11" alt="Get the PDF" style={{ height: 55, width: 'auto', display: 'block', backgroundColor: '#ccc', borderRadius: 8  }} />
+                    <img src="/images/payhip-pdf.png?ver=2026-11" alt="Get the PDF" style={{ height: 48, maxWidth: '100%', width: 'auto', display: 'block', backgroundColor: '#ccc', borderRadius: 8  }} />
                     </Button>
                   )}
                 </div>
-                <div style={{display: 'flex', gap: 10, marginTop: 'auto', justifyContent: 'space-around', padding:3, paddingTop:0, marginLeft:-168}}>
+                <div style={{display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 'auto', justifyContent: 'center', padding: 3, paddingTop: 0}}>
                   {book.appleUrl && (
                     <Button
                       color="inherit"
@@ -315,7 +324,7 @@ const Home: React.FC = () => {
                       size="large"
                       sx={{ minWidth: 0, p: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', bgcolor: 'transparent'}}
                     >
-                    <img src="/images/apple-badge.png" alt="Get it on Apple Books" style={{ height: 55, width: 'auto', display: 'block' }} />
+                    <img src="/images/apple-badge.png" alt="Get it on Apple Books" style={{ height: 48, maxWidth: '100%', width: 'auto', display: 'block' }} />
                     </Button>
                   )}
                 </div>

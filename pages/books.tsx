@@ -32,8 +32,8 @@ import { useRouter } from 'next/router';
 
 const Books: React.FC = () => {
   const router = useRouter();
-  const { book: bookQuery, paper: paperQuery } = router.query;
-  const [selectedFilter, setSelectedFilter] = useState(bookQuery ? 'book' : 'eBook');
+  const { book: bookQuery, students: studentsQuery } = router.query;
+  const [selectedFilter, setSelectedFilter] = useState(bookQuery ? 'book' : 'All books');
   const [selectedBookId, setSelectedBookId] = useState(bookQuery || '');
   const [expandedDesc, setExpandedDesc] = useState<string | null>(null);
   const theme = useTheme();
@@ -43,25 +43,25 @@ const Books: React.FC = () => {
     if (selectedFilter === 'book' && selectedBookId) {
       return books.filter(book => book.id === selectedBookId);
     }
-    if (selectedFilter === 'eBook') {
-      return books.filter(book => book.edition === 'eBook');
+    if (selectedFilter === '7th Edition') {
+      return books.filter(book => book.edition === '7th Edition');    
     }
-    if (selectedFilter === 'Paper') {
-      return books.filter(book => book.edition === 'Paper');
+    if (selectedFilter === 'Student Edition') {
+      return books.filter(book => book.edition === 'Student Edition');
     }
     return books;
   };
 
   useEffect(() => {
-    if (bookQuery && !paperQuery) {
+    if (bookQuery && !studentsQuery) {
       setSelectedFilter('book');
       setSelectedBookId(bookQuery as string);
       setExpandedDesc(bookQuery as string);
+    } 
+    if(studentsQuery == "true"){
+      setSelectedFilter('Student Edition');
     }
-    if(paperQuery == "true"){
-      setSelectedFilter('Paper');
-    }
-  }, [bookQuery, paperQuery]);
+  }, [bookQuery, studentsQuery]);
 
   const getAudienceIcon = (audience: string) => {
     switch (audience) {
@@ -147,7 +147,7 @@ const Books: React.FC = () => {
                           color="primary"
                           startIcon={<ArrowBackIcon />}
                           onClick={() => {
-                              setSelectedFilter('eBook');
+                              setSelectedFilter('All books');
                               setSelectedBookId('');
                               router.replace({ pathname: '/books', query: {} }, undefined, { shallow: true });
                           }}
@@ -162,19 +162,16 @@ const Books: React.FC = () => {
                       onChange={(_, newValue) => {
                           setSelectedFilter(newValue);
                           setSelectedBookId('');
-                          if (newValue === 'eBook') {
-                              router.replace({ pathname: '/books', query: {} }, undefined, { shallow: true });
-                          } else if (newValue === 'Paper') {
-                              router.replace({ pathname: '/books', query: { paper: true } }, undefined, { shallow: true });
-                          }
+                          router.replace({ pathname: '/books', query: {} }, undefined, { shallow: true });
                       }}
                       textColor="primary"
                       indicatorColor="primary"
                       centered={isMobile}
                       sx={{ bgcolor: 'white', borderRadius: 1 }}
                   >
-                      <Tab label="eBooks" value="eBook" />
-                      <Tab label="Paper Textbooks" value="Paper" />
+                      <Tab label="All books" value="All books" />
+                      <Tab label="7th Edition" value="7th Edition" />
+                      <Tab label="Student Edition" value="Student Edition" />
                   </Tabs>
               )}
           </Box>
@@ -186,8 +183,8 @@ const Books: React.FC = () => {
             display: 'grid',
             gridTemplateColumns: {
               xs: '1fr',
-              md: 'repeat(2, 1fr)',
-              lg: 'repeat(3, 1fr)',
+              sm: 'repeat(2, 1fr)',
+              lg: 'repeat(4, 1fr)',
             },
             gap: 4,
           }}
@@ -279,6 +276,8 @@ const Books: React.FC = () => {
                     paragraph
                     sx={{
                       display: '-webkit-box',
+                      whiteSpace: 'pre-line',
+                      fontSize: '0.85rem',
                       WebkitLineClamp: (selectedFilter === 'book' || expandedDesc === book.id) ? 'none' : 3,
                       WebkitBoxOrient: 'vertical',
                       overflow: (selectedFilter === 'book' || expandedDesc === book.id) ? 'visible' : 'hidden',
@@ -318,8 +317,8 @@ const Books: React.FC = () => {
                 </List>
               </CardContent>
               
-              <CardActions sx={{ p: 3, pt: 0, mt: 'auto', gap: 2, display: 'flex', flexDirection:'column', justifyContent: 'space-around', scale: {xs: '.65', md: '.8', lg: '.8'}}}>
-                <div style={{display: 'flex', gap: 10, marginTop: 'auto', justifyContent: 'space-around', padding:3, paddingTop:0}}>
+              <CardActions sx={{ p: 2, pt: 0, mt: 'auto', gap: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'stretch' }}>
+                <div style={{display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 'auto', justifyContent: 'center', padding: 3, paddingTop: 0}}>
                   {book.googlePlayUrl && (
                     <Button
                       color="inherit"
@@ -329,7 +328,7 @@ const Books: React.FC = () => {
                       size="large"
                       sx={{ minWidth: 0, p: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', bgcolor: 'transparent'}}
                     >
-                    <img src="/images/google-play-badge.png" alt="Get it on Google Play" style={{ height: 55, width: 'auto', display: 'block' }} />
+                    <img src="/images/google-play-badge.png" alt="Get it on Google Play" style={{ height: 48, maxWidth: '100%', width: 'auto', display: 'block' }} />
                     </Button>
                   )}
                   {book.amazonUrl && (
@@ -341,7 +340,7 @@ const Books: React.FC = () => {
                     size="large"
                       sx={{ minWidth: 0, p: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', bgcolor: 'transparent'}}
                   >
-                    <img src="/images/available_at_amazon.png?ver=2025-10" alt="Available at Amazon" style={{ height: 55, width: 'auto', display: 'block'}} />
+                    <img src="/images/available_at_amazon.png?ver=2025-10" alt="Available at Amazon" style={{ height: 48, maxWidth: '100%', width: 'auto', display: 'block'}} />
                   </Button>
                 )}
                   {book.payHipUrl && (
@@ -353,11 +352,11 @@ const Books: React.FC = () => {
                       size="large"
                       sx={{ minWidth: 0, p: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', bgcolor: 'transparent'}}
                     >
-                    <img src="/images/payhip-pdf.png?ver=2026-11" alt="Get the PDF" style={{ height: 55, width: 'auto', display: 'block', backgroundColor: '#ccc', borderRadius: 8  }} />
+                    <img src="/images/payhip-pdf.png?ver=2026-11" alt="Get the PDF" style={{ height: 48, maxWidth: '100%', width: 'auto', display: 'block', backgroundColor: '#ccc', borderRadius: 8  }} />
                     </Button>
                   )}
                 </div>
-                <div style={{display: 'flex', gap: 10, marginTop: 'auto', justifyContent: 'space-around', padding:3, paddingTop:0, marginLeft:-168}}>
+                <div style={{display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 'auto', justifyContent: 'center', padding: 3, paddingTop: 0}}>
                   {book.appleUrl && (
                     <Button
                       color="inherit"
@@ -367,7 +366,7 @@ const Books: React.FC = () => {
                       size="large"
                       sx={{ minWidth: 0, p: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', bgcolor: 'transparent'}}
                     >
-                    <img src="/images/apple-badge.png" alt="Get it on Apple Books" style={{ height: 55, width: 'auto', display: 'block' }} />
+                    <img src="/images/apple-badge.png" alt="Get it on Apple Books" style={{ height: 48, maxWidth: '100%', width: 'auto', display: 'block' }} />
                     </Button>
                   )}
                 </div>
