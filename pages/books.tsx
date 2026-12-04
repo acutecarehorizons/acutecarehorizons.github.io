@@ -130,7 +130,7 @@ const Books: React.FC = () => {
               textShadow: '0 2px 8px rgba(0,0,0,0.95)',
             }}
           >
-            A compendium of acute care protocols andpractice guidelines
+            A compendium of acute care protocols and practice guidelines
             created for Nurse Practitioners and Physician Assistants. Concise, fast-reading
             topics for family practice, urgent care, and emergency medicine.
           </Typography>
